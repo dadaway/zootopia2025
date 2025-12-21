@@ -254,6 +254,9 @@
 
             await initMediaPipe();
             setupEvents();
+
+            const a0 = document.getElementById('audio-zootopia'); if(a0) a0.play().catch(e=>console.log("Audio block"));
+
             animate();
         }
 
