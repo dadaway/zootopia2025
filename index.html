@@ -151,6 +151,7 @@
     </div>
     
     <audio id="audio-bg" src="./audio.mp3" loop></audio>
+    <audio id="audio-zootopia" src="./audio1.mp3" loop></audio>
     <audio id="audio-letter" src="./audio2.mp3" loop></audio>
 
     <script type="module">
@@ -629,14 +630,14 @@
         }
 
         function stopAllAudio() {
-            const a1 = document.getElementById('audio-bg'); const a2 = document.getElementById('audio-letter');
-            if (a1) { a1.pause(); a1.currentTime = 0; } if (a2) { a2.pause(); a2.currentTime = 0; }
+            const a0 = document.getElementById('audio-zootopia'); const a1 = document.getElementById('audio-bg'); const a2 = document.getElementById('audio-letter');
+            if (a0) { a0.pause(); a0.currentTime = 0; } if (a1) { a1.pause(); a1.currentTime = 0; } if (a2) { a2.pause(); a2.currentTime = 0; }
         }
         function changeState(newState) {
             const now = Date.now(); if (now - lastActionTime < 1000) return; if (appState === newState) return; lastActionTime = now; 
             if (newState === 'TRANSITION_TO_PEN') { stopAllAudio(); const a1 = document.getElementById('audio-bg'); if(a1) a1.play().catch(e=>console.log("Audio block")); updateStatus("Transforming to Carrot..."); }
             else if (newState === 'READING_LETTER') { stopAllAudio(); const a2 = document.getElementById('audio-letter'); if(a2) a2.play().catch(e=>console.log("Audio block")); updateStatus("Opening..."); }
-            else if (newState === 'BACK_TO_FOX') { stopAllAudio(); updateStatus("Returning to Fox..."); }
+            else if (newState === 'BACK_TO_FOX') { stopAllAudio(); const a0 = document.getElementById('audio-zootopia'); if(a0) a0.play().catch(e=>console.log("Audio block")); updateStatus("Returning to Fox..."); }
             else if (newState === 'SLIDESHOW') updateStatus("Our Memories (Heart Detected) ❤️");
             else if (newState === 'VIEW_PHOTO') updateStatus("Look at this!");
             appState = newState;
