@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Mayuu yêu dấu - Special Edition</title>
+    <title>For Thanh Phương yêu dấu - Special Edition</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,12 +48,21 @@
         h1 { 
             color: #ffffff; 
             font-family: 'Montserrat', sans-serif; 
-            font-size: 40px; 
+            font-size: clamp(18px, 5vw, 40px);
             font-weight: 800; 
             text-transform: uppercase; 
-            letter-spacing: 5px; 
-            margin: 0; 
-            text-shadow: 0 0 15px rgba(255, 255, 255, 0.6), 0 0 30px rgba(255, 255, 255, 0.2);
+            letter-spacing: clamp(1px, 0.8vw, 5px);
+            margin: 0;
+            padding: 0 12px;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            overflow-wrap: break-word;
+
+            text-shadow: 
+                0 0 15px rgba(255, 255, 255, 0.6), 
+                0 0 30px rgba(255, 255, 255, 0.2);
+
             opacity: 0; 
             animation: fadeIn 3s ease-out forwards 1s;
         }
@@ -139,7 +148,7 @@
     <div id="canvas-container"></div>
 
     <div id="ui-layer">
-        <h1 id="main-title">FOR MAYUU YÊU DẤU</h1>
+        <h1 id="main-title">FOR Thanh Phương YÊU DẤU</h1>
         <div class="guide-container">
             <span class="guide-text" id="guide-text">Đưa 2 tay vào camera...</span>
         </div>
